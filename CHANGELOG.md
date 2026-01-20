@@ -4,6 +4,8 @@
 - Fix `stream::Race` to return `None` if both combined streams return `None`. (#138)
 - Fix `read_line` panic on non-empty buffer. (#141)
 - Fix docs.rs build. (#139)
+- Add `Peekable` stream and corresponding `peekable` method. (#145)
+- Fix `read_line` panic when the reader fails mid-line. (#148)
 
 # Version 2.6.1
 
