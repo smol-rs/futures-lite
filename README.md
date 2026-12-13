@@ -11,11 +11,12 @@ https://docs.rs/futures-lite)
 
 A lightweight async prelude.
 
-This crate is a subset of [futures] that compiles an order of magnitude faster, fixes minor
-warts in its API, fills in some obvious gaps, and removes almost all unsafe code from it.
+This crate is a subset of [futures] that compiles an order of magnitude faster,
+fixes minor warts in its API, fills in some obvious gaps, and removes almost all
+unsafe code from it.
 
-In short, this crate aims to be more enjoyable than [futures] but still fully compatible with
-it.
+In short, this crate aims to be more enjoyable than [futures] but still fully
+compatible with it.
 
 The API for this crate is intentionally constrained. Please consult the 
 [features list] for APIs that are occluded from this crate.
@@ -39,12 +40,14 @@ fn main() {
 
 Licensed under either of
 
- * Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)
- * MIT license ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
+ * Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or
+   https://www.apache.org/licenses/LICENSE-2.0)
+ * MIT license ([LICENSE-MIT](LICENSE-MIT) or
+   https://opensource.org/license/mit)
 
 at your option.
 
-#### Contribution
+### Contribution
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
