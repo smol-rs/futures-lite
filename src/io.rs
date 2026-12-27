@@ -2293,8 +2293,7 @@ impl<R: AsyncRead + Unpin + ?Sized> Future for ReadToStringFuture<'_, R> {
 
         match String::from_utf8(mem::take(bytes)) {
             Ok(s) => {
-                debug_assert!(buf.is_empty());
-                **buf = s;
+                buf.push_str(&s);
                 Poll::Ready(ret)
             }
             Err(_) => Poll::Ready(ret.and_then(|_| {
@@ -3111,7 +3110,7 @@ fn memchr(needle: u8, haystack: &[u8]) -> Option<usize> {
 
 #[cfg(test)]
 mod tests {
-    use super::{AsyncBufReadExt, AsyncRead, BufReader, ErrorKind, Result};
+    use super::{AsyncBufReadExt, AsyncRead, AsyncReadExt, BufReader, ErrorKind, Result};
     use crate::StreamExt;
     use std::pin::Pin;
     use std::task::{Context, Poll};
@@ -3160,6 +3159,17 @@ mod tests {
             let mut bytes = "foo".as_bytes();
             let mut buf = std::string::String::from("bar");
             bytes.read_line(&mut buf).await.unwrap();
+            assert_eq!(&buf, "barfoo");
+        });
+    }
+
+    #[test]
+    fn read_to_string_non_empty_buffer() {
+        spin_on::spin_on(async {
+            let mut bytes = "foo".as_bytes();
+            let mut buf = std::string::String::from("bar");
+            let n = bytes.read_to_string(&mut buf).await.unwrap();
+            assert_eq!(n, 3);
             assert_eq!(&buf, "barfoo");
         });
     }
