@@ -1946,6 +1946,10 @@ pub trait StreamExt: Stream {
 
     /// Merges with `other` stream, preferring items from `self` whenever both streams are ready.
     ///
+    /// When polling `self` yields `Pending` or `Ready(None)`, the result of polling
+    /// `other` is returned. If `other` is exhausted at that point, the combined
+    /// stream returns `None` even if `self` is still pending.
+    ///
     /// # Examples
     ///
     /// ```
@@ -2614,6 +2618,10 @@ where
 }
 
 /// Merges two streams, preferring items from `stream1` whenever both streams are ready.
+///
+/// When polling `stream1` yields `Pending` or `Ready(None)`, the result of polling
+/// `stream2` is returned. If `stream2` is exhausted at that point, the combined
+/// stream returns `None` even if `stream1` is still pending.
 ///
 /// # Examples
 ///
